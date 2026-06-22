@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students List</title>
+    <link rel="stylesheet" type="text/css" href="{% static "style.css" %}">
+</head>
+<body>
+    <h2>Students List</h2>
+    {% if students %}
+    <ol>
+            {% for stud in students %}
+                <li>
+                    <b>Name:</b> {{ stud.name }} <br>
+                    <b>Grade:</b> {{ stud.grade }} <br>
+                    {% if stud.passed %}
+                        <span style="color: green;">Passed</span>
+                    {% else %}
+                        <span style="color: red;">Failed</span>
+                    {% endif %}
+                </li>
+                <br>
+            {% endfor %}
+    </ol>
+    {% else %}
+    <p>No students found</p>
+    {% endif %}
+</body>
+</html>
